@@ -4,12 +4,15 @@
 
 ## Запуск в Docker
 
+В Windows откройте Docker Desktop в режиме Linux-контейнеров. Перед запуском проверьте, что `docker version` выводит раздел `Server`.
+
+Скопируйте команду целиком в PowerShell или Bash.
+
 ```sh
-docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data \
-  ghcr.io/miltsevandrey/estimate-api:latest
+docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data ghcr.io/miltsevandrey/estimate-api:latest
 ```
 
-Запущенный сервер отвечает на [запрос проверки](http://127.0.0.1:8080/health). Том `estimate-data` сохраняет сметы при пересоздании контейнера.
+Оставьте терминал открытым. На [странице проверки API](http://127.0.0.1:8080/health) должен появиться ответ `{"status":"ok"}`. Том `estimate-data` сохраняет сметы при пересоздании контейнера.
 
 ## Проверка из исходников
 
