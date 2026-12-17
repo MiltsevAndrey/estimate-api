@@ -1,9 +1,28 @@
-# Сметная · API
+# Сметная — серверное API
 
-Сервер для расчёта и хранения смет. [Swagger UI](https://miltsevandrey.github.io/estimate-api/) · [Отчёт](REPORT.md)
+Курсовая работа по теме 46 «Смета небольшого проекта». Сервер рассчитывает стоимость работ и материалов с резервом и хранит сметы в SQLite.
+
+## Запуск в Docker
 
 ```sh
-docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data ghcr.io/miltsevandrey/estimate-api:latest
+docker run --rm -p 127.0.0.1:8080:8080 -v estimate-data:/data \
+  ghcr.io/miltsevandrey/estimate-api:latest
 ```
 
-[Проверка API](http://127.0.0.1:8080/health). Тесты на Node.js 24 — `npm test`.
+Запущенный сервер отвечает на [запрос проверки](http://127.0.0.1:8080/health). Том `estimate-data` сохраняет сметы при пересоздании контейнера.
+
+## Проверка из исходников
+
+Для тестов нужен Node.js 24. Команды выполняются из корня репозитория.
+
+```sh
+npm test
+docker build -t estimate-api:local .
+```
+
+Для запуска локально собранного образа подставьте `estimate-api:local` в команду запуска.
+
+## Документация
+
+- [Swagger UI](https://miltsevandrey.github.io/estimate-api/) — маршруты и примеры запросов.
+- [Отчёт по курсовой](REPORT.md) — функции, технологии, тесты, пайплайн и настройки GitHub.
